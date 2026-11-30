@@ -1,0 +1,31 @@
+<div class="login-page">
+  <form class="login-card" [formGroup]="form">
+    <h1>Log in</h1>
+    <p class="subtitle">Enter your username and email to continue.</p>
+
+    <div class="field">
+      <label for="username">Username</label>
+      <input
+        id="username"
+        type="text"
+        formControlName="name"
+        placeholder="Enter your username"
+      />
+      
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="you@example.com"
+        
+      />
+      
+    </div>
+
+    <button type="submit" class="btn" (click)="onLogin()">Log in</button>
+  </form>
+</div>

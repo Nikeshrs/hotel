@@ -1,0 +1,104 @@
+<form class="booking" [formGroup]="group">
+  <h1>Book your stay</h1>
+  <p class="intro">Tell us who is travelling and when. We will confirm by email.</p>
+
+  <fieldset>
+    <legend>Guest details</legend>
+
+    <div class="field full">
+      <label>Full name</label>
+      <input id="name" type="text" formControlName="name"/>
+      
+    </div>
+
+    <div class="field full">
+      <label for="address">Address</label>
+      <input id="address" type="text" formControlName="address"  />
+    </div>
+
+    <div class="field">
+      <label for="city">City</label>
+      <input id="city" type="text" formControlName="city" />
+    </div>
+
+    <div class="field">
+      <label for="state">State</label>
+      <input id="state" type="text" formControlName="state"  />
+    </div>
+
+    <div class="field">
+      <label for="zipCode">Zip code</label>
+      <input id="zipCode" type="text" inputmode="numeric" formControlName="zipCode" />
+      
+    </div>
+
+    <div class="field">
+      <label for="phone">Phone</label>
+      <input id="phone" type="tel" formControlName="phone"  />
+    </div>
+
+    <div class="field full">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email"  />
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Dates</legend>
+
+    <div class="field">
+      <label for="checkInDate">Check-in date</label>
+      <input id="checkInDate" type="date" formControlName="checkInDate" />
+    </div>
+
+    <div class="field">
+      <label for="checkInTime">Check-in time</label>
+      <input id="checkInTime" type="time" formControlName="checkInTime" />
+    </div>
+
+    <div class="field">
+      <label for="checkOutDate">Check-out date</label>
+      <input id="checkOutDate" type="date" formControlName="checkOutDate" />
+    </div>
+
+    <div class="field">
+      <label for="checkOutTime">Check-out time</label>
+      <input id="checkOutTime" type="time" formControlName="checkOutTime" />
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Room and guests</legend>
+
+    <div class="field full">
+      <label for="roomPreference">Room preference</label>
+      <select id="roomPreference" formControlName="roomPreference">
+        <option value="Single" >Single</option>
+        <option value="Double" >Double</option>
+        <option value="Duplex" >Duplex</option>
+        
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="adult">Adults</label>
+      <select id="adult" formControlName="adult">
+        <option value="1" >1</option>
+        <option value="2" >2</option>
+        <option value="3" >3</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="children">Children</label>
+      <select id="children" formControlName="children">
+        <option value="1" >1</option>
+        <option value="2" >2</option>
+        <option value="3" >3</option>
+      </select>
+    </div>
+  </fieldset>
+
+  <button type="submit" (click)="submit()" class="submit">Request booking</button>
+</form>
+{{group.value|json}}

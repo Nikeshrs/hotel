@@ -1,0 +1,56 @@
+<section class="bookings">
+  <h2>Bookings</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+            <th>S.NO</th>
+          <th>Name</th>
+          <th>Address</th>
+          <th>City</th>
+          <th>State</th>
+          <th>Zip code</th>
+          <th>Phone</th>
+          <th>Email</th>
+          <th>Check-in date</th>
+          <th>Check-in time</th>
+          <th>Check-out date</th>
+          <th>Check-out time</th>
+          <th>Room preference</th>
+          <th>Adults</th>
+          <th>Children</th>
+          <th>Update/Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for(c of data();track $index){
+
+        <tr>
+            <td>{{$index+1}}</td>
+          <td>{{ c.name }}</td>
+          <td>{{ c.address }}</td>
+          <td>{{ c.city }}</td>
+          <td>{{ c.state }}</td>
+          <td>{{ c.zipCode }}</td>
+          <td>{{ c.phone }}</td>
+          <td>{{ c.email }}</td>
+          <td>{{ c.checkInDate }}</td>
+          <td>{{ c.checkInTime }}</td>
+          <td>{{ c.checkOutDate }}</td>
+          <td>{{ c.checkOutTime }}</td>
+          <td>{{ c.roomPreference }}</td>
+          <td class="num">{{ c.adult }}</td>
+          <td class="num">{{ c.children }}</td>
+          <td class="actions">
+  <button class="btn btn-update" (click)="edit(c.id)">Update</button>
+  <button class="btn btn-delete" (click)="remove(c.id)">Delete</button>
+  
+</td>
+          
+        </tr>
+    }
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,84 @@
+:host {
+  --ink: #1d2b36;
+  --muted: #5b6b76;
+  --line: #cdd6db;
+  --surface: #ffffff;
+  --page: #eef2f3;
+  --accent: #1f6f78;
+  --accent-dark: #17555c;
+  --error: #b3261e;
+  display: block;
+  padding: 2rem 1rem;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.booking {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--surface);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+h1 { margin: 0 0 .25rem; font-size: 1.75rem; font-weight: 600; }
+.intro { margin: 0 0 1.5rem; color: var(--muted); }
+
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1.25rem;
+  margin: 0 0 1.5rem;
+  padding: 1.25rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+legend { padding-right: .75rem; font-weight: 600; font-size: 1rem; }
+
+.field { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+
+label { font-size: .9rem; font-weight: 500; }
+
+input, select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: .65rem .75rem;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+input:focus-visible, select:focus-visible, .submit:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+input.ng-touched.ng-invalid, select.ng-touched.ng-invalid { border-color: var(--error); }
+
+.error { color: var(--error); font-size: .8rem; }
+
+.submit {
+  width: 100%;
+  padding: .85rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.submit:hover { background: var(--accent-dark); }
+
+@media (max-width: 560px) {
+  .booking { padding: 1.25rem; }
+  fieldset { grid-template-columns: 1fr; }
+}
